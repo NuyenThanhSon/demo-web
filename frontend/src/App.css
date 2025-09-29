@@ -1,0 +1,48 @@
+/* --- Base button --- */
+.button-glow {
+  background: linear-gradient(270deg, #ff4d6d, #ffc300, #4dff4d, #4d6dff, #ff4df0);
+  background-size: 1200% 1200%;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+/* Hover: đổi màu liên tục + nổi lên */
+.button-glow:hover {
+  transform: translateY(-2px) scale(1.07);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.95);
+  animation: rainbow 3s ease infinite;
+}
+
+/* Hiệu ứng đổi màu */
+@keyframes rainbow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Size options (bự hơn bản trước) --- */
+.button-sm {
+  padding: 12px 28px;   /* trước: 8px 18px */
+  font-size: 16px;      /* trước: 14px */
+}
+
+.button-md {
+  padding: 16px 36px;   /* trước: 12px 28px */
+  font-size: 18px;      /* trước: 16px */
+}
+
+.button-lg {
+  padding: 20px 48px;   /* trước: 16px 36px */
+  font-size: 20px;      /* trước: 18px */
+}
+
+button {
+  position: relative;
+  z-index: 101; /* 👈 cao hơn blob đúng 1 bậc */
+}

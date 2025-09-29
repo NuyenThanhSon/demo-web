@@ -1,0 +1,33 @@
+/* Đặt tên class cho form để dễ quản lý */
+.form-container {
+  background: #950aa1;       /* nền tím */
+  padding: 15px;             /* khoảng cách bên trong khung */
+  border-radius: 8px;        /* bo tròn góc */
+  max-width: 300px;          /* giới hạn chiều rộng */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  color: #fff;               /* chữ trắng */
+}
+
+/* Tất cả input, select, button bên trong form */
+.form-container input,
+.form-container select,
+.form-container button {
+  display: block;            /* mỗi phần tử 1 dòng */
+  width: 100%;               /* full chiều ngang khung */
+  margin-bottom: 10px;       /* khoảng cách dưới */
+  padding: 6px;              /* khoảng cách chữ bên trong */
+  box-sizing: border-box;    /* tính cả padding vào width */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Tùy chỉnh nút bấm */
+.form-container button {
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.form-container button:hover {
+  background: #e68900;
+}
