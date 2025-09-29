@@ -4,6 +4,7 @@ import axios from "axios";
 function EmployeeManager() {
   const [employees, setEmployees] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const [form, setForm] = useState({
     MA_NHAN_VIEN: "",
@@ -17,10 +18,7 @@ function EmployeeManager() {
     MATAIKHOAN: ""
   });
 
-  useEffect(() => {
-    fetchEmployees();
-  }, []);
-
+  // --- Fetch tất cả nhân viên ---
   const fetchEmployees = async () => {
     try {
       const res = await axios.get("http://localhost:5000/api/nhanvien");
@@ -30,6 +28,11 @@ function EmployeeManager() {
     }
   };
 
+  useEffect(() => {
+    fetchEmployees(); // load ban đầu
+  }, []);
+
+  // --- Form handlers ---
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -62,10 +65,7 @@ function EmployeeManager() {
 
   const updateEmployee = async () => {
     try {
-      await axios.put(
-        `http://localhost:5000/api/nhanvien/${form.MA_NHAN_VIEN}`,
-        form
-      );
+      await axios.put(`http://localhost:5000/api/nhanvien/${form.MA_NHAN_VIEN}`, form);
       fetchEmployees();
       clearForm();
     } catch (err) {
@@ -100,11 +100,16 @@ function EmployeeManager() {
     setIsEditing(false);
   };
 
+  // --- Filter employees trực tiếp trên client ---
+  const filteredEmployees = employees.filter(nv =>
+    nv.HO_TEN.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <main style={{ padding: "20px" }}>
         <div style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}>
-          
+
           {/* ===== Form ===== */}
           <div style={{
             flex: "1",
@@ -150,6 +155,18 @@ function EmployeeManager() {
           {/* ===== Table ===== */}
           <div style={{ flex: "2", overflowX: "auto" }}>
             <h1>📋 Danh Sách Nhân Viên</h1>
+
+            {/* Input tìm kiếm live */}
+            <div style={{ marginBottom: "10px" }}>
+              <input
+                type="text"
+                placeholder="Tìm theo họ tên..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{ padding: "5px", width: "100%" }}
+              />
+            </div>
+
             <table border="1" style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
@@ -166,7 +183,7 @@ function EmployeeManager() {
                 </tr>
               </thead>
               <tbody>
-                {employees.map((nv) => (
+                {filteredEmployees.map((nv) => (
                   <tr key={nv.MA_NHAN_VIEN}>
                     <td>{nv.MA_NHAN_VIEN}</td>
                     <td>{nv.HO_TEN}</td>
